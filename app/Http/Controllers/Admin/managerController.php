@@ -59,7 +59,7 @@ class managerController extends Controller
     {
         $input = $request->validate([
             'name' => ['required'],
-            'userName' => ['required','unique:managers,userName,'],
+            'userName' => ['required','unique:managers,userName,'.$id],
             'phonenumber' => ['required'],
             'password' => ['required','string'],
             'schoolID' => ['required','exists:schools,id'],
