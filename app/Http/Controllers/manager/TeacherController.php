@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\manager;
 use App\Models\Teacher;
 
 use App\Http\Controllers\Controller;

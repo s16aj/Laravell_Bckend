@@ -13,7 +13,9 @@ return new class extends Migration
     {
         Schema::create('success_rates', function (Blueprint $table) {
             $table->id();
+            
             $table->integer('schoolID');
+            $table->integer('gradeID');
             $table->integer('allStudents');
             $table->integer('AStudents');
             $table->integer('BStudents');

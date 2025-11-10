@@ -17,7 +17,7 @@ class CommentsController extends Controller
     public function index()
     {
         //$Comments=Comments::all();
-        $Comments = Comments::where('user_id', auth('user')->id())->get();
+        $Comments = Comments::where('user_id', auth('api')->id())->get();
         return response()->json(['data' => $Comments]);
     }
 
@@ -27,7 +27,7 @@ class CommentsController extends Controller
     public function store(CommentsRequest $request)
     {
         $input = $request->validated();
-        $input['userId']=auth('user')->id();
+        $input['userId']=auth('api')->id();
         $Comment = Comments::create($input);
         return response()->json(['message' => 'Comment added successfully', 'data' => $Comment], 201);
     }
@@ -37,7 +37,7 @@ class CommentsController extends Controller
      */
     public function show(string $id)
     {
-        $Comment = Comments::where('id',$id)->where('userId',auth('user')->id())->firstOrFail();
+        $Comment = Comments::where('id',$id)->where('userId',auth('api')->id())->firstOrFail();
         return response()->json(['data' => $Comment]);
     }
 
@@ -47,8 +47,8 @@ class CommentsController extends Controller
     public function update(CommentsRequest $request, string $id)
     {
         $input = $request->validated();
-        $input['userId']=auth('user')->id();
-         $Comment = Comments::where('id',$id)->where('userId',auth('user')->id())->firstOrFail();
+        $input['userId']=auth('api')->id();
+         $Comment = Comments::where('id',$id)->where('userId',auth('api')->id())->firstOrFail();
         $Comment->update($input);
         return response()->json(['message' => 'Comment updated successfully', 'data' => $Comment]);
     }
@@ -58,7 +58,7 @@ class CommentsController extends Controller
      */
     public function destroy(string $id)
     {
-         $Comment = Comments::where('id',$id)->where('userId',auth('user')->id())->firstOrFail();
+         $Comment = Comments::where('id',$id)->where('userId',auth('api')->id())->firstOrFail();
         $Comment->delete();
         return response()->json(['message' => 'Comment deleted successfully']);
     }

@@ -26,16 +26,11 @@ class UserAuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        try {
-            $token = JWTAuth::fromUser($user);
-        } catch (JWTException $e) {
-            return response()->json(['error' => 'Could not create token'], 500);
-        }
+        
 
         return response()->json([
-            'token' => $token,
-            'user' => $user,
-        ], 201);
+            'message' => 'User successfully registered, please login to continue',
+        ]);
     }
 
     public function login(Request $request)
@@ -43,7 +38,7 @@ class UserAuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         try {
-            if (!$token = JWTAuth::attempt($credentials)) {
+            if (!$token = auth('api')->attempt($credentials)) {
                 return response()->json(['error' => 'Invalid credentials'], 401);
             }
         } catch (JWTException $e) {
@@ -70,7 +65,7 @@ class UserAuthController extends Controller
     public function getUser()
     {
         try {
-            $user = Auth::user();
+            $user = auth('api')-> user();
             if (!$user) {
                 return response()->json(['error' => 'User not found'], 404);
             }
@@ -83,8 +78,8 @@ class UserAuthController extends Controller
     public function updateUser(Request $request)
     {
         try {
-            $user = Auth::user();
-            $user->update($request->only(['name', 'email']));
+            $user = User::where('id', auth('api')->id())->first();
+            $user->update($request->only(['name']));
             return response()->json($user);
         } catch (JWTException $e) {
             return response()->json(['error' => 'Failed to update user'], 500);

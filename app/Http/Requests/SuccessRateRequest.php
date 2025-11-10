@@ -24,6 +24,7 @@ class SuccessRateRequest extends FormRequest
         return [
             
             'schoolID' => ['required', 'exists:schools,id'],
+            'gradeID' => ['required', 'exists:grades,id'],
             'allStudents' => ['required', 'integer', 'min:0'],
             'AStudents' => ['required', 'integer'],
             'BStudents' => ['required', 'integer'],

@@ -6,14 +6,15 @@ use App\Http\Controllers\Admin\GradeController;
 use App\Http\Controllers\Admin\managerController;
 use App\Http\Controllers\Admin\SchoolController;
 use App\Http\Controllers\Admin\SuccessRateController;
+use App\Http\Controllers\Admin\SchoolTeacherController;
 
 
-use App\Http\Controllers\Admin\TeacherController as AdminTeacherController;
 use App\Http\Controllers\Manager\ManagerAuthController;
-use App\Http\Controllers\manager\SchoolTeacherController;
+use App\Http\Controllers\manager\SchoolTeacherController as ManagerSchoolTeacherController;
+use App\Http\Controllers\manager\TeacherController as managerTeacherController;
 
-use App\Http\Controllers\user\CommentsController;
-use App\Http\Controllers\user\RatingController;
+use App\Http\Controllers\User\CommentsController;
+use App\Http\Controllers\User\RatingController;
 use App\Http\Controllers\User\UserAuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -22,19 +23,21 @@ use Illuminate\Support\Facades\Route;
 //put for update    
 //delete for destroy
 
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
 
-//this for the authenticated users only
-Route::get('/', function () {
-    return response()->json(['message' => 'Hello world!']);
-});
 
 Route::post('/register', [UserAuthController::class, 'register']);
 Route::post('/login', [UserAuthController::class, 'login']);
+Route::post('/managerlogin', [ManagerAuthController::class, 'login']);
+Route::post('/adminlogin', [AdminAuthController::class, 'login']);
 
-Route::middleware('auth:user')->group(function () {
+//this for the authenticated user only
+Route::middleware('auth:api')->group(function () {
     Route::get('/user', [UserAuthController::class, 'getUser']);
     Route::put('/user', [UserAuthController::class, 'updateUser']);
-    Route::post('/logout', [UserAuthController::class, 'logout']);
+    Route::get('/logout', [UserAuthController::class, 'logout']);
 
     //put the controllers that belong to authenticated users only here
     route::apiResource('Comments', CommentsController::class);
@@ -44,17 +47,8 @@ Route::middleware('auth:user')->group(function () {
 
 
 //this for the authenticated admin only
-Route::get('/', function () {
-    return response()->json(['message' => 'Hello world!']);
-});
-
-Route::post('/register', [AdminAuthController::class, 'register']);
-Route::post('/login', [AdminAuthController::class, 'login']);
-
 Route::middleware('auth:admin')->group(function () {
-    Route::get('/user', [AdminAuthController::class, 'getUser']);
-    Route::put('/user', [AdminAuthController::class, 'updateUser']);
-    Route::post('/logout', [AdminAuthController::class, 'logout']);
+    Route::get('/adminlogout', [AdminAuthController::class, 'logout']);
 
     //put the controllers that belong to authenticated admin only here
     Route::apiResource('fees', FeesController::class);
@@ -62,26 +56,21 @@ Route::middleware('auth:admin')->group(function () {
     route::apiResource('SuccessRate', SuccessRateController::class);
     Route::apiResource('manager', managerController::class);
     Route::apiResource('school', SchoolController::class);
+    Route::apiResource('admin/schoolTeacher', SchoolTeacherController::class);
 });
 
 
 
 
 //this for the authenticated manger only
-Route::get('/', function () {
-    return response()->json(['message' => 'Hello world!']);
-});
-
-Route::post('/register', [ManagerAuthController::class, 'register']);
-Route::post('/login', [ManagerAuthController::class, 'login']);
-Route::middleware('auth:admin')->group(function () {
-    Route::get('/user', [ManagerAuthController::class, 'getUser']);
-    Route::put('/user', [ManagerAuthController::class, 'updateUser']);
-    Route::post('/logout', [ManagerAuthController::class, 'logout']);
+Route::middleware('auth:manager')->group(function () {
+    Route::get('/manageProfile', [ManagerAuthController::class, 'getUser']);
+    Route::put('/updateManager', [ManagerAuthController::class, 'updateUser']);
+    Route::get('/managerlogout', [ManagerAuthController::class, 'logout']);
 
     //put the controllers that belong to authenticated manager only here
-    Route::apiResource('teacher', AdminTeacherController::class);
-    route::apiResource('SchoolTeacher', SchoolTeacherController::class);
+    Route::apiResource('teacher', managerTeacherController::class);
+    route::apiResource('manager/SchoolTeacher', ManagerSchoolTeacherController::class);
 });
 
 

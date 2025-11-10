@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SchoolTeacherRequest;
 use App\Http\Resources\schoolResource;
 use App\Http\Resources\SchoolTeacherResource;
+use App\Models\Manager;
 use Illuminate\Http\Request;
 //SchoolTeacher
 class SchoolTeacherController extends Controller
@@ -20,7 +21,8 @@ class SchoolTeacherController extends Controller
     public function index()
     {
         //$SchoolTeachers=SchoolTeacher::all();
-        $SchoolTeachers = SchoolTeacher::with(['school', 'teacher','grade'])->get();
+        $manger=Manager::where('user_id',auth('manager')->id())->first();
+        $SchoolTeachers = SchoolTeacher::where('schoolID',$manger->schoolID)->with(['school', 'teacher','grade'])->get();
         //return response()->json(['data' => $SchoolTeachers]);
         return SchoolTeacherResource::collection($SchoolTeachers);
     }
@@ -32,7 +34,9 @@ class SchoolTeacherController extends Controller
     {
         
         $input = $request->validated();
-         SchoolTeacher::create($input);
+        $manger=Manager::where('user_id',auth('manager')->id())->firstOrFail();
+        $input['schoolID']=$manger->schoolID;
+        SchoolTeacher::create($input);
         return response()->json(['message' => 'SchoolTeacher created successfully']);
     }
 

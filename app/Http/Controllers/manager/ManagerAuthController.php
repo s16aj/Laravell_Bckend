@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Tymon\JWTAuth\Exceptions\JWTException;
+use App\Models\Manager;
 
 class ManagerAuthController extends Controller
 {
@@ -19,7 +20,7 @@ class ManagerAuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         try {
-            if (!$token = JWTAuth::attempt($credentials)) {
+            if (!$token = auth('manager')->attempt($credentials)) {
                 return response()->json(['error' => 'Invalid credentials'], 401);
             }
         } catch (JWTException $e) {
@@ -28,7 +29,7 @@ class ManagerAuthController extends Controller
 
         return response()->json([
             'token' => $token,
-            'expires_in' => auth('api')->factory()->getTTL() * 60,
+            'expires_in' => auth('manager')->factory()->getTTL() * 60,
         ]);
     }
 
@@ -46,24 +47,30 @@ class ManagerAuthController extends Controller
     public function getUser()
     {
         try {
-            $user = Auth::user();
+            $user =  auth('manager')->user();
             if (!$user) {
                 return response()->json(['error' => 'User not found'], 404);
             }
             return response()->json($user);
         } catch (JWTException $e) {
-            return response()->json(['error' => 'Failed to fetch user profile'], 500);
+            return response()->json(['error' => 'Failed to fetch manager profile'], 500);
         }
     }
 
     public function updateUser(Request $request)
     {
         try {
-            $user = Auth::user();
-            $user->update($request->only(['name', 'email']));
+            $input = $request->validate([
+                'password' => 'required|min:6|confirmed',
+                
+            ]);
+            $user = Manager::where('id', auth('manager')->id())->first();
+            $user->update([
+                'password' => $input['password'],
+            ]);
             return response()->json($user);
         } catch (JWTException $e) {
-            return response()->json(['error' => 'Failed to update user'], 500);
+            return response()->json(['error' => 'Failed to update manager'], 500);
         }
     }
 }
