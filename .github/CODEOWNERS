@@ -1,0 +1,11 @@
+# CODEOWNERS file
+# Replace `@your-github-username` with your actual GitHub username.
+# This file requires that the listed owners review pull requests that
+# modify the matching paths below.
+
+# Require your review for changes to route files and PHP source
+/routes/ @your-github-username
+/*.php @your-github-username
+
+# Add additional paths as needed. Example for controllers:
+app/Http/Controllers/ @your-github-username
