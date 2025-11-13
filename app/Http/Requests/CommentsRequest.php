@@ -11,7 +11,7 @@ class CommentsRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,8 +22,10 @@ class CommentsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'content' => ['required', 'string'],
             'schoolID' => ['required', 'exists:schools,id'],
+            'userID' => ['required', 'exists:users,id'],
+            'content' => ['required', 'string'],
+
         ];
     }
 }

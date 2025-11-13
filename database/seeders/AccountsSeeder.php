@@ -17,6 +17,5 @@ class AccountsSeeder extends Seeder
     public function run(): void
     {
         Admin::updateOrCreate(['email'=>'adminsaja@gmail.com'], ['name'=>'Admin','password'=>Hash::make('123456')]);
-        Manager::updateOrCreate(['email'=>'managersaja@gmail.com'], ['name'=>'Manager','password'=>Hash::make('123456')]);
     }
 }

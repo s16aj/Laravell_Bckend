@@ -17,7 +17,7 @@ class ManagerAuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->only('userName', 'password');
 
         try {
             if (!$token = auth('manager')->attempt($credentials)) {
@@ -29,7 +29,7 @@ class ManagerAuthController extends Controller
 
         return response()->json([
             'token' => $token,
-            'expires_in' => auth('manager')->factory()->getTTL() * 60,
+            'expires_in' => auth('manager')->factory()->getTTL() * 60000,
         ]);
     }
 

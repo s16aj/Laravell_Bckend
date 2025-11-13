@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
-})->middleware('auth:sanctum');
+})->middleware('auth:api');
 
 
 Route::post('/register', [UserAuthController::class, 'register']);
@@ -40,8 +40,8 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/logout', [UserAuthController::class, 'logout']);
 
     //put the controllers that belong to authenticated users only here
-    route::apiResource('Comments', CommentsController::class);
-    route::apiResource('Rating', RatingController::class);
+    Route::apiResource('comments', CommentsController::class);
+    Route::apiResource('rating', RatingController::class);
 });
 
 

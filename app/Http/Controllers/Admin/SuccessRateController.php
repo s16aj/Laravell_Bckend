@@ -3,59 +3,46 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\SuccessRateRequest;
-use App\Models\SuccessRate;
 use Illuminate\Http\Request;
-//SuccessRate
+use App\Models\SuccessRate;
+use App\Http\Requests\SuccessRateRequest;
+
 class SuccessRateController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Display a listing of success rates
     public function index()
     {
-        //$SuccessRates=SuccessRate::all();
-        $SuccessRates = SuccessRate::with(['school'])->get();
-        return response()->json(['data' => $SuccessRates]);
+        return response()->json(['data' => SuccessRate::all()]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Store a newly created success rate
     public function store(SuccessRateRequest $request)
     {
         $input = $request->validated();
-        $SuccessRate = SuccessRate::create($input);
-        return response()->json(['message' => 'SuccessRate created successfully', 'data' => $SuccessRate], 201);
+        $sr = SuccessRate::create($input);
+        return response()->json(['message' => 'SuccessRate created', 'data' => $sr], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    // Show a single success rate
+    public function show($id)
     {
-        $SuccessRate = SuccessRate::findOrFail($id);
-        return response()->json(['data' => $SuccessRate]);
+        $sr = SuccessRate::findOrFail($id);
+        return response()->json(['data' => $sr]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(SuccessRateRequest $request, string $id)
+    // Update a success rate
+    public function update(SuccessRateRequest $request, $id)
     {
-        $input = $request->validated();
-        $SuccessRate = SuccessRate::findOrFail($id);
-        $SuccessRate->update($input);
-        return response()->json(['message' => 'SuccessRate updated successfully', 'data' => $SuccessRate]);
+        $sr = SuccessRate::findOrFail($id);
+        $sr->update($request->validated());
+        return response()->json(['message' => 'SuccessRate updated', 'data' => $sr]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    // Delete a success rate
+    public function destroy($id)
     {
-         $SuccessRate = SuccessRate::findOrFail($id);
-        $SuccessRate->delete();
-        return response()->json(['message' => 'SuccessRate deleted successfully']);
+        $sr = SuccessRate::findOrFail($id);
+        $sr->delete();
+        return response()->json(['message' => 'SuccessRate deleted']);
     }
 }

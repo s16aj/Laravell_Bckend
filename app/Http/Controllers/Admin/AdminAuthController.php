@@ -28,7 +28,7 @@ class AdminAuthController extends Controller
 
         return response()->json([
             'token' => $token,
-            'expires_in' => auth('admin')->factory()->getTTL() * 60,
+            'expires_in' => auth('admin')->factory()->getTTL() * 1000,
         ]);
     }
 

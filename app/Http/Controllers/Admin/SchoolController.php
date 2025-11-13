@@ -43,7 +43,7 @@ class SchoolController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(schoolRequest $request, string $id)
     {
         $input = $request->validated();
         $school = School::findOrFail($id);

@@ -11,7 +11,8 @@ class SuccessRateRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // Allow during testing; replace with proper authorization later.
+        return true;
     }
 
     /**
