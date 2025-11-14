@@ -14,17 +14,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        /* User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);*/
-
-        for ($i = 1; $i <13; $i++) {
-            Grade::factory()->create([
-                'Gname' => 'Grade'.' '.$i,
-            ]);
-        }
+        // Seed grades 1..12 with fixed IDs
+        $this->call(GradesSeeder::class);
     }
 }

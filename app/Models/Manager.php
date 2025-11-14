@@ -47,7 +47,7 @@ class Manager extends Authenticatable implements JWTSubject
      */
     public function school()
     {
-        return $this->belongsTo(School::class, 'schoolID');
+        return $this->belongsTo(School::class, 'schoolID','id');
     }
 
     /**

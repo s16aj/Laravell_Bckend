@@ -23,7 +23,7 @@ class SchoolTeacherRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'schoolID' => ['required', 'exists:schools,id'],
+            //'schoolID' => ['required', 'exists:schools,id'],
             'teacherID' => ['required', 'exists:teachers,id'],
             'gradeID' => ['required', 'exists:grades,id'],
             'year' => ['required'],

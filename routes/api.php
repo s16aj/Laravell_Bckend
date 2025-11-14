@@ -18,6 +18,7 @@ use App\Http\Controllers\User\RatingController;
 use App\Http\Controllers\User\UserAuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Limucontroller;
 //get for index and show
 //post for store
 //put for update    
@@ -70,8 +71,10 @@ Route::middleware('auth:manager')->group(function () {
 
     //put the controllers that belong to authenticated manager only here
     Route::apiResource('teacher', managerTeacherController::class);
-    route::apiResource('manager/SchoolTeacher', ManagerSchoolTeacherController::class);
+    route::apiResource('managerSchoolTeacher', ManagerSchoolTeacherController::class);
 });
+
+Route::apiResource('Limu', LimuController::class);
 
 
 

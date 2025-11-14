@@ -21,8 +21,9 @@ class SchoolTeacherController extends Controller
     public function index()
     {
         //$SchoolTeachers=SchoolTeacher::all();
-        $manger=Manager::where('user_id',auth('manager')->id())->first();
-        $SchoolTeachers = SchoolTeacher::where('schoolID',$manger->schoolID)->with(['school', 'teacher','grade'])->get();
+        $manger=Manager::where('id',auth('manager')->id())->first();
+        $School=auth('manager')->user()->schoolID;
+        $SchoolTeachers = SchoolTeacher::where('schoolID',$School)->with(['school', 'teacher','grade'])->get();
         //return response()->json(['data' => $SchoolTeachers]);
         return SchoolTeacherResource::collection($SchoolTeachers);
     }
@@ -34,7 +35,7 @@ class SchoolTeacherController extends Controller
     {
         
         $input = $request->validated();
-        $manger=Manager::where('user_id',auth('manager')->id())->firstOrFail();
+        $manger=Manager::where('id',auth('manager')->id())->firstOrFail();
         $input['schoolID']=$manger->schoolID;
         SchoolTeacher::create($input);
         return response()->json(['message' => 'SchoolTeacher created successfully']);

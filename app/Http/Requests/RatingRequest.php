@@ -24,8 +24,7 @@ class RatingRequest extends FormRequest
         return [
             
             'schoolID' => ['required', 'exists:schools,id'],
-            'userID' => ['required', 'exists:users,id'],
-            'rating' => ['nulllable', 'integer', 'between:1,5'],
+            'rating' => ['nullable', 'integer', 'between:1,5'],
             
         ];
     }

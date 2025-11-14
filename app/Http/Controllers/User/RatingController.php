@@ -15,7 +15,7 @@ class RatingController extends Controller
     public function index()
     {
         //$Ratings=Rating::all();
-        $Rates = Rating::where('user_id', auth('api')->id())->get();
+        $Rates = Rating::where('userID', auth('api')->id())->get();
         return response()->json(['data' => $Rates]);
     }
 
@@ -25,7 +25,11 @@ class RatingController extends Controller
     public function store(RatingRequest $request)
     {
         $input = $request->validated();
-        $input['userId']=auth('api')->id();
+        $input['userID']=auth('api')->id();
+        // ensure rating has a non-null value so DB default is not bypassed
+        if (!isset($input['rating']) || $input['rating'] === null) {
+            $input['rating'] = 1; // default rating
+        }
         $Rate = Rating::create($input);
         return response()->json(['message' => 'Rate added successfully', 'data' => $Rate], 201);
     }
@@ -35,7 +39,7 @@ class RatingController extends Controller
      */
     public function show(string $id)
     {
-        $Rate = Rating::where('id',$id)->where('userId',auth('api')->id())->firstOrFail();
+        $Rate = Rating::where('id',$id)->where('userID',auth('api')->id())->firstOrFail();
         return response()->json(['data' => $Rate]);
     }
 
@@ -45,8 +49,8 @@ class RatingController extends Controller
     public function update(RatingRequest $request, string $id)
     {
         $input = $request->validated();
-        $input['userId']=auth('api')->id();
-         $Rate = Rating::where('id',$id)->where('userId',auth('api')->id())->firstOrFail();
+        $input['userID']=auth('api')->id();
+         $Rate = Rating::where('id',$id)->where('userID',auth('api')->id())->firstOrFail();
         $Rate->update($input);
         return response()->json(['message' => 'Rate updated successfully', 'data' => $Rate]);
     }
@@ -56,7 +60,7 @@ class RatingController extends Controller
      */
     public function destroy(string $id)
     {
-            $Rate = Rating::where('id',$id)->where('userId',auth('api')->id())->firstOrFail();
+            $Rate = Rating::where('id',$id)->where('userID',auth('api')->id())->firstOrFail();
         $Rate->delete();
         return response()->json(['message' => 'Rate deleted successfully']);
     }
